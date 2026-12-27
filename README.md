@@ -2,7 +2,8 @@
 
 [Magyarul](README.hu.md) · [How it works](#how-it-works) · [Media credits](NOTICE.md)
 
-– **Who said SQL can't play movies?**<br>
+– **What can't you use SQL for?**<br>
+– Playing movies, for one.<br>
 – Hold my beer. 🍺
 
 ```sql
