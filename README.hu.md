@@ -1,4 +1,4 @@
-# SQL Animator
+![SQL Animator – a Ragyogás színes ASCII-változata egy monitoron](docs/sql-animator-monitor.jpg)
 
 [English](README.md) · [Működés](#működés) · [Források](NOTICE.md)
 

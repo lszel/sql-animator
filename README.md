@@ -1,4 +1,4 @@
-# SQL Animator
+![SQL Animator — The Shining in color ASCII on a desktop monitor](docs/sql-animator-monitor.jpg)
 
 [Magyarul](README.hu.md) · [How it works](#how-it-works) · [Media credits](NOTICE.md)
 
