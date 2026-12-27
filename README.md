@@ -1,52 +1,76 @@
-﻿# SQL Animator
+# SQL Animator
 
-ASCII-filmek és színes effektek MariaDB-ből, Windows-konzolban.
+[Magyarul](README.hu.md) · [How it works](#how-it-works) · [Media credits](NOTICE.md)
 
-| Star Wars | Ragyogás |
-|:---:|:---:|
-| <img src="docs/terminal.gif" alt="Star Wars" width="420"> | <img src="docs/shining.gif" alt="Ragyogás – színes ASCII" width="420"> |
-| **Tűz** | **Plazma** |
-| <img src="docs/fire.gif" alt="Tűz" width="420"> | <img src="docs/plasma.gif" alt="Plazma" width="420"> |
+**Who said SQL can't play movies?** Hold my beer. 🍺
 
-## Indítás egy paranccsal
-
-A klónozott projekt gyökerében futtasd az alábbi parancsot. Windows alatt Docker Desktop szükséges Linux-konténerekkel.
-
-```powershell
-docker compose up -d --wait
+```sql
+CALL play_shining();
 ```
 
-Első indításkor a MariaDB üres adatköteten automatikusan betölti a [tömörített SQL-fájlból](data/films.sql.gz) a Star Wars 3411 és a Ragyogás 430 képkockáját az időzítéssel együtt. Telepíti a lejátszókat, a tüzet és a plazmát is. Ehhez nincs szükség Pythonra, FFmpegre, külön videófájlra vagy kézi importra.
+430 frames in 43 seconds. Please don't optimize this query.
 
-Az indítók megvárják, amíg az adatbázis készen áll. Windows alatt futó Docker Desktop mellett közvetlenül is kattinthatsz a kívánt CMD-fájlra. Az indító szükség esetén elindítja a Compose-szolgáltatást. Mindegyik külön ablakot nyit és a képhez igazítja a betűméretet. A Ctrl+C megszakítja a lejátszást.
+| Star Wars | The Shining |
+|:---:|:---:|
+| <img src="docs/terminal.gif" alt="Star Wars in a simulated terminal" width="420"> | <img src="docs/shining.gif" alt="The Shining in color ASCII" width="420"> |
+| **Fire** | **Plasma** |
+| <img src="docs/fire.gif" alt="SQL-generated fire" width="420"> | <img src="docs/plasma.gif" alt="SQL-generated plasma" width="420"> |
 
-| Indító | SQL-parancs | Időtartam |
-|---|---|---|
-| [starwars.cmd](starwars.cmd) | `CALL play_starwars();` | 17 perc 45 mp |
-| [shining.cmd](shining.cmd) | `CALL play_shining();` | 43 mp |
-| [fire.cmd](fire.cmd) | `CALL fire_for(120);` | 2 perc |
-| [plasma.cmd](plasma.cmd) | `CALL plasma_for(120);` | 2 perc |
+## Quick start
 
-Az SQL-parancsokat a [terminal.cmd](terminal.cmd) konzoljában adhatod ki.
-
-## Adattárolás és kapcsolat
-
-A `docker compose down` megőrzi az adatokat. Meglévő kötetnél az indítás kihagyja az importot, így a helyi változtatások megmaradnak. A `docker compose down -v` törli a kötetet és a helyi módosításokat.
-
-A MariaDB alapértelmezésben a 127.0.0.1:3312 címen érhető el. Az adatbázis és a felhasználó neve `animator`. A jelszó automatikusan létrejön és a köteten marad. Ha saját jelszót használsz, az első indítás előtt állítsd be a `DB_PASSWORD` értékét a helyi .env fájlban, majd őrizd meg a fájlt. A portot a `DB_PORT` változóval módosíthatod.
-
-Interaktív SQL-konzol Windows nélkül is indítható.
+You'll need Docker with Compose v2 and a UTF-8 terminal with ANSI color support. On Windows, use Docker Desktop in Linux container mode. The database includes the frames and timing data. No video decoder, Python or manual import is needed for playback.
 
 ```sh
+git clone https://github.com/lszel/sql-animator.git
+cd sql-animator
+docker compose up -d --wait
 docker compose exec db sh /client.sh -Nsrq --unbuffered
 ```
 
-## Lejátszás és időzítés
+At the MariaDB prompt, try `CALL fire_for(5);`. Press **Ctrl+C** to interrupt playback and type `exit` to leave the client.
 
-A Star Wars 3411 képkockája a `frames` táblában van. A kezdőidő és az időtartam egysége 1/15 másodperc. A `SELECT screen FROM starwars;` szintén lejátszható, de a kliens pufferelése miatt képkockánként 32 KiB kitöltést küld.
+**Windows shortcut** — After cloning, double-click any launcher below. It runs Compose, waits for MariaDB and sizes a separate console window. [terminal.cmd](terminal.cmd) opens the interactive SQL prompt.
 
-A tüzet és a plazmát a MariaDB élőben számolja ki. A `CALL fire();` és a `CALL plasma();` 30 másodpercig fut. A `fire_for` és a `plasma_for` paramétere az időtartam másodpercben.
+| Launcher | SQL | Duration | Terminal size (columns × rows) |
+|---|---|---:|---:|
+| [starwars.cmd](starwars.cmd) | `CALL play_starwars();` | 17 min 45 s | 69 × 14 |
+| [shining.cmd](shining.cmd) | `CALL play_shining();` | 43 s | 161 × 46 |
+| [fire.cmd](fire.cmd) | `CALL fire_for(120);` | 2 min | 77 × 17 |
+| [plasma.cmd](plasma.cmd) | `CALL plasma_for(120);` | 2 min | 77 × 17 |
 
-## Források
+## How it works
 
-A [Star Wars Asciimation](https://www.asciimation.co.nz/) Simon Jansen munkája. A képkockák a [mgracanin/ASCIIStarWars](https://github.com/mgracanin/ASCIIStarWars) projektből származnak. A [data](data/) mappa csak a tömörített SQL-adatokat tartalmazza.
+The MariaDB client streams text to the terminal. Each stored procedure sends one result set per frame. The terminal interprets the ANSI escape sequences in that text. If you see a table of escape codes, use the client command above. If the picture wraps, enlarge the window or reduce the font size.
+
+```sql
+-- Clear the screen, move the cursor home and display a single frame.
+SELECT CONCAT(CHAR(27), '[2J', CHAR(27), '[H', frame_text)
+FROM frames WHERE frame_id = 100;
+```
+
+- [Star Wars](sql/playback.sql) stores 3,411 frames with timing in 1/15-second ticks. Each frame has a deadline measured from the start of playback. The procedure sleeps only for the time left, so processing delays don't accumulate.
+- [The Shining](sql/clips.sql) uses 430 color ASCII frames at 100 ms each. The 43-second excerpt is silent.
+- [Fire](sql/fire.sql) updates a 76 × 32 heat map. Heat rises from the bottom row, drifts sideways and cools. Each ▀ character displays two cells using foreground and background colors.
+- [Plasma](sql/plasma.sql) combines two traveling waves with a moving circular ripple. A full cycle takes 12 seconds. Both effects target 15 frames per second. `CALL fire();` and `CALL plasma();` run for 30 seconds.
+
+Want to play a movie with just a query? Try `SELECT screen FROM starwars;`. The view adds 32 KiB of NUL padding per row to flush buffers. Use the procedure for lower bandwidth.
+
+## Storage and testing
+
+- MariaDB 11.4 listens on `127.0.0.1:3312`. The user and database are both `animator`. The launchers handle the generated password. Optionally set `DB_PORT` and `DB_PASSWORD` in a local `.env` before first startup. Keep that password for the lifetime of the volume.
+- [Compose](compose.yaml) loads [the SQL archive](data/films.sql.gz) and installs the procedures on first startup with an empty volume. Existing volumes retain their data and routines. **`docker compose down` keeps the volume. Adding `-v` deletes all local database changes.**
+- Run `python3 tests/smoke.py` with Docker and Python 3 to test the four animations, the SELECT view and persistence in an isolated Compose project. The test removes its own volume afterwards.
+
+## FAQ
+
+**Why?** Because I could.
+
+**Can it run Doom?** Please don't give me ideas.
+
+**Is it production-ready?** Depends on what you're producing.
+
+**Can you optimize the queries?** Yes. Unfortunately, that would ruin the movie.
+
+## License
+
+[MIT](LICENSE) for the original software. Film data and previews are excluded. See [media credits and redistribution notes](NOTICE.md).
