@@ -1,5 +1,11 @@
 ![SQL Animator – a Ragyogás színes ASCII-változata egy monitoron](docs/sql-animator-monitor.jpg)
 
+[![Tests](https://github.com/lszel/sql-animator/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/lszel/sql-animator/actions/workflows/test.yml)
+[![MariaDB 11.4](https://img.shields.io/badge/MariaDB-11.4-003545)](compose.yaml)
+[![Docker Compose](https://img.shields.io/badge/Docker-Compose-1769e0)](compose.yaml)
+[![License MIT](https://img.shields.io/badge/License-MIT-f2c94c)](LICENSE)
+[![Made with SQL](https://img.shields.io/badge/Made_with-SQL-7446b8)](sql/)
+
 [English](README.md) · [Működés](#működés) · [Források](NOTICE.md)
 
 – **Mire nem lehet használni az SQL-t?**<br>
@@ -30,6 +36,15 @@ docker compose exec db sh /client.sh -Nsrq --unbuffered
 ```
 
 A MariaDB parancssorában próbáld ki a `CALL fire_for(5);` parancsot. A **Ctrl+C** megszakítja a lejátszást, az `exit` kilép a kliensből.
+
+**Linux és macOS** – Klónozás után a projekt mappájából indítsd el az egyik animációt. A `play.sh` elindítja a MariaDB-t, majd az aktuális terminálban játszik. A tűz és a plazma alapból 120 másodpercig fut. Második paraméterként 1 és 9999 közötti egész másodpercet adhatsz meg. A `Ctrl+C` megszakítja a lejátszást.
+
+```sh
+./play.sh fire
+./play.sh plasma 12
+./play.sh starwars
+./play.sh shining
+```
 
 **Windowson** klónozás után rögtön kattinthatsz a kívánt indítóra. A szkript elindítja a Compose-szolgáltatást, megvárja a MariaDB-t és a képhez méretezi az ablakot. A [terminal.cmd](terminal.cmd) interaktív SQL-konzolt nyit.
 
@@ -72,6 +87,17 @@ Egyetlen lekérdezéssel is indíthatsz filmet. A `SELECT screen FROM starwars;`
 **Éles környezetben is használható?** Attól függ, mi megy műsoron.
 
 **Lehetne gyorsítani a lekérdezéseken?** Lehetne. Csak akkor hamarabb vége lenne a filmnek.
+
+## Saját animáció
+
+A [közreműködési útmutatóban](CONTRIBUTING.hu.md) egy mozgó pont példáján követheted végig az első tárolt eljárástól az automatikus tesztig vezető lépéseket.
+
+## Ismert hibák
+
+- Nincs hang.
+- Nincs külön feliratsáv.
+- Nincs hardveres gyorsítás.
+- Az adatbázis-adminisztrátorok egy része már az első három pontig sem jut el.
 
 ## Licenc
 

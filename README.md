@@ -1,5 +1,11 @@
 ![SQL Animator — The Shining in color ASCII on a desktop monitor](docs/sql-animator-monitor.jpg)
 
+[![Tests](https://github.com/lszel/sql-animator/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/lszel/sql-animator/actions/workflows/test.yml)
+[![MariaDB 11.4](https://img.shields.io/badge/MariaDB-11.4-003545)](compose.yaml)
+[![Docker Compose](https://img.shields.io/badge/Docker-Compose-1769e0)](compose.yaml)
+[![License MIT](https://img.shields.io/badge/License-MIT-f2c94c)](LICENSE)
+[![Made with SQL](https://img.shields.io/badge/Made_with-SQL-7446b8)](sql/)
+
 [Magyarul](README.hu.md) · [How it works](#how-it-works) · [Media credits](NOTICE.md)
 
 – **What can't you use SQL for?**<br>
@@ -30,6 +36,15 @@ docker compose exec db sh /client.sh -Nsrq --unbuffered
 ```
 
 At the MariaDB prompt, try `CALL fire_for(5);`. Press **Ctrl+C** to interrupt playback and type `exit` to leave the client.
+
+**Linux and macOS** — After cloning, run one of these commands from the project directory. The launcher starts MariaDB and plays in the current terminal. Fire and plasma default to 120 seconds. Set a duration of 1–9999 whole seconds with the optional second argument. Press `Ctrl+C` to stop.
+
+```sh
+./play.sh fire
+./play.sh plasma 12
+./play.sh starwars
+./play.sh shining
+```
 
 **Windows shortcut** — After cloning, double-click any launcher below. It runs Compose, waits for MariaDB and sizes a separate console window. [terminal.cmd](terminal.cmd) opens the interactive SQL prompt.
 
@@ -72,6 +87,17 @@ Want to play a movie with just a query? Try `SELECT screen FROM starwars;`. The 
 **Is it production-ready?** Depends on what you're producing.
 
 **Can you optimize the queries?** Yes. Unfortunately, that would ruin the movie.
+
+## Add an animation
+
+[Write your first SQL animation](CONTRIBUTING.md) with a moving dot, then wire it into the launchers and the playback test.
+
+## Known issues
+
+- No sound.
+- No separate subtitle track.
+- No hardware acceleration.
+- Your database administrator may have stopped reading at `CALL fire();`.
 
 ## License
 

@@ -38,6 +38,21 @@ def check(statement, minimum, marker):
     print(f'{statement}: {count} frames', flush=True)
 
 
+def check_launcher():
+    env = {**os.environ, 'COMPOSE_PROJECT_NAME': PROJECT, 'DB_PORT': '0',
+           'DB_PASSWORD': '', 'COMPOSE_FILE': str(ROOT / 'compose.yaml')}
+    for args in ([], ['unknown'], ['fire', '0'], ['plasma', '1;'], ['shining', '1']):
+        result = subprocess.run([str(ROOT / 'play.sh'), *args], env=env,
+                                capture_output=True, timeout=10)
+        if result.returncode != 2:
+            raise RuntimeError(f'Expected usage error for {args}')
+    for effect in ('fire', 'plasma'):
+        data = subprocess.check_output([str(ROOT / 'play.sh'), effect, '1'],
+                                       cwd=ROOT.parent, env=env, timeout=90)
+        if data.count(b'\x1b[H') < 2 or b'\x1b[48;5;' not in data:
+            raise RuntimeError(f'Launcher failed for {effect}')
+
+
 if __name__ == '__main__':
     try:
         compose('up', '-d', '--wait')
@@ -47,6 +62,8 @@ if __name__ == '__main__':
         check('CALL play_shining()', 3, b'\x1b[38;2;')
         for effect in ('fire', 'plasma'):
             check(f'CALL {effect}_for(1)', 2, b'\x1b[48;5;')
+        if os.name == 'posix':
+            check_launcher()
         compose('up', '-d', '--force-recreate', '--wait')
         verify_data()
     finally:
