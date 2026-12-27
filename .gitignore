@@ -1,0 +1,8 @@
+.env
+alapanyag/
+output/
+__pycache__/
+*.txt
+*.mp4
+/data/*
+!/data/films.sql.gz

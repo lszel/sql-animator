@@ -1,0 +1,38 @@
+services:
+  db:
+    image: mariadb:11.4
+    ports:
+      - "127.0.0.1:${DB_PORT:-3312}:3306"
+    environment:
+      MARIADB_DATABASE: animator
+      MARIADB_USER: animator
+      MARIADB_PASSWORD: ${DB_PASSWORD:-}
+      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+    entrypoint:
+      - sh
+      - -ec
+      - |
+        if [ -z "$$MARIADB_PASSWORD" ]; then
+          file=/var/lib/mysql/.animator-password
+          if [ ! -s "$$file" ]; then
+            (umask 077; cat /proc/sys/kernel/random/uuid > "$$file")
+          fi
+          export MARIADB_PASSWORD="$$(cat "$$file")"
+        fi
+        exec docker-entrypoint.sh mariadbd
+    volumes:
+      - data:/var/lib/mysql
+      - ./scripts/client.sh:/client.sh:ro
+      - ./sql/frames.sql:/docker-entrypoint-initdb.d/01-frames.sql:ro
+      - ./sql/clips.sql:/docker-entrypoint-initdb.d/02-clips.sql:ro
+      - ./data/films.sql.gz:/docker-entrypoint-initdb.d/03-films.sql.gz:ro
+      - ./sql/playback.sql:/docker-entrypoint-initdb.d/04-playback.sql:ro
+      - ./sql/fire.sql:/docker-entrypoint-initdb.d/05-fire.sql:ro
+      - ./sql/plasma.sql:/docker-entrypoint-initdb.d/06-plasma.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      start_period: 2m
+      retries: 30
+volumes:
+  data:
