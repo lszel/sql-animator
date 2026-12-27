@@ -8,7 +8,7 @@
 CALL play_shining();
 ```
 
-430 frames in 43 seconds. Please don't optimize this query.
+A terminal-based ASCII movie player and real-time animation engine, written entirely in SQL.
 
 | Star Wars | The Shining |
 |:---:|:---:|

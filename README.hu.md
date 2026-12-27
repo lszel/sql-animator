@@ -8,7 +8,7 @@
 CALL play_shining();
 ```
 
-430 rekord 43 másodperc alatt. Kérlek, ezen most ne optimalizálj.
+Teljes egészében SQL-ben írt, terminálban futó ASCII-filmlejátszó és valós idejű animációs motor.
 
 | Star Wars | Ragyogás |
 |:---:|:---:|
