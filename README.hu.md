@@ -2,7 +2,9 @@
 
 [English](README.md) · [Működés](#működés) · [Források](NOTICE.md)
 
-**Mire nem lehet használni az SQL-t? Filmlejátszásra például.** Fogd meg a söröm! 🍺
+– **Mire nem lehet használni az SQL-t?**<br>
+– Filmlejátszásra például.<br>
+– Fogd meg a söröm! 🍺
 
 ```sql
 CALL play_shining();

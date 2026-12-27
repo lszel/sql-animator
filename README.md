@@ -2,7 +2,8 @@
 
 [Magyarul](README.hu.md) · [How it works](#how-it-works) · [Media credits](NOTICE.md)
 
-**Who said SQL can't play movies?** Hold my beer. 🍺
+– **Who said SQL can't play movies?**<br>
+– Hold my beer. 🍺
 
 ```sql
 CALL play_shining();
