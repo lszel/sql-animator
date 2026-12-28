@@ -5,6 +5,8 @@
 [![Docker Compose](https://img.shields.io/badge/Docker-Compose-1769e0)](compose.yaml)
 [![License MIT](https://img.shields.io/badge/License-MIT-f2c94c)](LICENSE)
 [![Made with SQL](https://img.shields.io/badge/Made_with-SQL-7446b8)](sql/)
+![Display Terminal](https://img.shields.io/badge/Display-Terminal-008080.svg)
+![Animation Color ASCII](https://img.shields.io/badge/Animation-Color%20ASCII-orange.svg)
 
 [Magyarul](README.hu.md) · [How it works](#how-it-works) · [Media credits](NOTICE.md)
 
